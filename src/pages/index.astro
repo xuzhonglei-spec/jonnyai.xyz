@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="JonnyAI - AI 工具分享" description="发现好用的 AI 工具，提升你的工作效率">
+  <section style="text-align:center;padding:60px 0 40px">
+    <h1 style="font-size:2.8rem;margin-bottom:12px">
+      🤖 AI 工具，<span style="color:var(--accent)">让效率翻倍</span>
+    </h1>
+    <p style="font-size:1.1rem;max-width:600px;margin:0 auto 32px">
+      精选实用的 AI 工具和技巧，帮你工作更快、学得更好、做得更多。
+    </p>
+    <a href="/tools" style="
+      display:inline-block;
+      background:var(--accent);
+      color:#000;
+      padding:12px 32px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      font-size:1rem;
+    ">浏览 AI 工具 →</a>
+  </section>
+
+  <section style="margin-top:60px">
+    <h2 style="text-align:center;margin-bottom:32px">最新文章</h2>
+    
+    <div style="display:grid;gap:16px">
+      <!-- 文章卡片由 Decap CMS 动态管理 -->
+      <a href="/admin" style="
+        display:block;
+        background:var(--bg-card);
+        border:1px solid var(--border);
+        border-radius:var(--radius);
+        padding:20px;
+        text-decoration:none;
+        color:var(--text);
+        transition:background 0.2s;
+      ">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-weight:600">📝 开始写第一篇文章</span>
+          <span style="color:var(--accent);font-size:0.85rem">→ 进入后台</span>
+        </div>
+        <p style="margin-top:8px;font-size:0.9rem;color:var(--text-muted)">
+          点击这里进入编辑后台，开始分享你的 AI 工具心得
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <section style="margin-top:60px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;text-align:center">
+    <h2 style="margin-bottom:12px">🚀 精选 AI 工具速览</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px;text-align:left">
+      <div style="background:var(--bg);border-radius:8px;padding:16px">
+        <div style="font-size:1.5rem;margin-bottom:8px">📚</div>
+        <h3 style="font-size:1rem;margin-bottom:4px">ChatGPT</h3>
+        <p style="font-size:0.85rem">全能 AI 助手，写作、编程、分析</p>
+      </div>
+      <div style="background:var(--bg);border-radius:8px;padding:16px">
+        <div style="font-size:1.5rem;margin-bottom:8px">🎨</div>
+        <h3 style="font-size:1rem;margin-bottom:4px">Midjourney</h3>
+        <p style="font-size:0.85rem">AI 绘画，设计创意无限</p>
+      </div>
+      <div style="background:var(--bg);border-radius:8px;padding:16px">
+        <div style="font-size:1.5rem;margin-bottom:8px">💻</div>
+        <h3 style="font-size:1rem;margin-bottom:4px">Claude</h3>
+        <p style="font-size:0.85rem">深度分析、代码、长文档处理</p>
+      </div>
+      <div style="background:var(--bg);border-radius:8px;padding:16px">
+        <div style="font-size:1.5rem;margin-bottom:8px">🎵</div>
+        <h3 style="font-size:1rem;margin-bottom:4px">Suno AI</h3>
+        <p style="font-size:0.85rem">AI 音乐生成，人人都是作曲家</p>
+      </div>
+    </div>
+  </section>
+</Layout>

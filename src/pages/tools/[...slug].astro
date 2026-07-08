@@ -1,0 +1,47 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const tools = await getCollection('tools');
+  return tools.map(tool => ({
+    params: { slug: tool.id },
+    props: { tool },
+  }));
+}
+
+const { tool } = Astro.props;
+const { Content } = await render(tool);
+---
+
+<Layout title={`${tool.data.title} - JonnyAI`} description={tool.data.description}>
+  <div style="margin-bottom:24px">
+    <a href="/tools" style="color:var(--accent);font-size:0.9rem">← 返回工具库</a>
+  </div>
+  
+  <article>
+    <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px">
+      <h1>{tool.data.title}</h1>
+      <span style="
+        background:var(--accent-dim);
+        color:var(--accent);
+        padding:4px 12px;
+        border-radius:4px;
+        font-size:0.8rem;
+        white-space:nowrap;
+      ">{tool.data.category}</span>
+    </div>
+    
+    <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px">
+      {tool.data.date.toLocaleDateString('zh-CN')}
+    </div>
+
+    {tool.data.image && (
+      <img src={tool.data.image} alt={tool.data.title} style="width:100%;border-radius:var(--radius);margin-bottom:24px" />
+    )}
+
+    <div style="font-size:1rem;line-height:1.8">
+      <Content />
+    </div>
+  </article>
+</Layout>

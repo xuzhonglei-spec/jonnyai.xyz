@@ -1,0 +1,39 @@
+backend:
+  name: github
+  repo: jonnyai/jonnyai.xyz
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+publish_mode: editorial_workflow
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "tools"
+    label: "AI 工具"
+    label_singular: "工具"
+    folder: "src/content/tools"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "发布日期", name: "date", widget: "datetime" }
+      - { label: "分类", name: "category", widget: "select", options: ["必备", "推荐", "有趣", "新工具"] }
+      - { label: "封面图", name: "image", widget: "image", required: false }
+      - { label: "简介", name: "description", widget: "text" }
+      - { label: "正文", name: "body", widget: "markdown" }
+
+  - name: "articles"
+    label: "文章"
+    label_singular: "文章"
+    folder: "src/content/articles"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "发布日期", name: "date", widget: "datetime" }
+      - { label: "标签", name: "tags", widget: "list", required: false }
+      - { label: "封面图", name: "image", widget: "image", required: false }
+      - { label: "简介", name: "description", widget: "text" }
+      - { label: "正文", name: "body", widget: "markdown" }

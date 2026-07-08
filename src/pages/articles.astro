@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles');
+articles.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="文章 - JonnyAI" description="AI 工具使用技巧和经验分享">
+  <h1>📝 文章</h1>
+  <p style="margin-bottom:32px">AI 工具使用技巧、经验分享、行业观察。</p>
+
+  {articles.length > 0 ? (
+    <div style="display:grid;gap:16px">
+      {articles.map(article => (
+        <a href={`/articles/${article.id}/`} style="
+          display:block;
+          background:var(--bg-card);
+          border:1px solid var(--border);
+          border-radius:var(--radius);
+          padding:20px;
+          text-decoration:none;
+          color:var(--text);
+          transition:background 0.2s;
+        ">
+          <h2 style="font-size:1.1rem;margin-bottom:8px">{article.data.title}</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:8px">{article.data.description}</p>
+          <div style="font-size:0.8rem;color:var(--text-muted)">
+            {article.data.date.toLocaleDateString('zh-CN')}
+            {article.data.tags && article.data.tags.length > 0 && (
+              <span> · {article.data.tags.join(', ')}</span>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <div style="text-align:center;padding:40px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)">
+      <p style="font-size:1.1rem;margin-bottom:16px">还没有文章</p>
+      <a href="/admin" style="color:var(--accent);font-size:0.9rem">去后台写第一篇文章 →</a>
+    </div>
+  )}
+
+  <div style="margin-top:40px;text-align:center">
+    <a href="/admin" style="display:inline-block;color:var(--accent)">📝 写新文章</a>
+  </div>
+</Layout>
